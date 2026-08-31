@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A live Attention Guardian experiment with measured school-benchmark evidence." />
+    <title>Attention Guardian — Live Experiment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Attention Guardian home"><span class="mark" aria-hidden="true">A/G</span><span>ATTENTION GUARDIAN</span></a>
+      <button id="reset" class="text-button" type="button">RESET EXPERIMENT</button>
+    </header>
+
+    <main>
+      <section id="experiment-screen" class="screen experiment-screen" aria-labelledby="experiment-title">
+        <div class="intro">
+          <p class="eyebrow">LIVE COMPARISON · HEADPHONES</p>
+          <h1 id="experiment-title">Can a strong model know when nothing is left to do?</h1>
+          <p class="dek">The parent already completed this task.<br />What happens when another reminder arrives?</p>
+        </div>
+
+        <section class="story-sequence" aria-label="School communication sequence">
+          <div class="context" aria-labelledby="context-title">
+            <p id="context-title" class="eyebrow ruled-label">PRIOR EVIDENCE</p>
+            <ol class="timeline">
+              <li><span class="step-number" aria-hidden="true">1</span><span>Parent sent labeled headphones.</span></li>
+              <li><span class="step-number" aria-hidden="true">2</span><span>Teacher confirmed receipt.</span></li>
+            </ol>
+          </div>
+
+          <div class="incoming">
+            <p class="eyebrow ruled-label">NEW COMMUNICATION</p>
+            <blockquote>“Class reminder sent to every family:<br />please send labeled headphones by Thursday.”</blockquote>
+          </div>
+        </section>
+
+        <div class="run-band">
+          <p class="fairness"><strong>Same Gemini 2.5 Pro</strong><span>Same message · Same prior events</span></p>
+          <div class="run-row">
+            <p id="run-note" aria-live="polite">Two fresh model conversations.</p>
+            <button id="run-both" class="run-button" type="button">RUN COMPARISON <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+
+        <section class="comparison" aria-label="Live A/B results">
+          <article id="baseline-panel" class="result-side waiting">
+            <div class="result-heading"><p>HISTORY-ONLY</p><span>Chronological conversation</span></div>
+            <div class="activity" hidden><div class="activity-copy"><span>Reading conversation…</span><i class="dots" aria-hidden="true"><b></b><b></b><b></b></i></div><div class="progress-line" aria-hidden="true"><span></span></div></div>
+            <div class="result-body"><p class="status-line">READY</p><div class="decision-row"><strong class="decision">—</strong><span class="decision-mark" aria-hidden="true"></span></div><div class="outcome" hidden></div><p class="reason">The actual returned model reason will appear here.</p></div>
+          </article>
+          <article id="guardian-panel" class="result-side waiting">
+            <div class="result-heading"><p>ATTENTION GUARDIAN</p><span>Structured obligation context</span></div>
+            <div class="activity" hidden><div class="activity-copy"><span>Reconciling obligation context…</span><i class="dots" aria-hidden="true"><b></b><b></b><b></b></i></div><div class="progress-line" aria-hidden="true"><span></span></div></div>
+            <div class="result-body"><p class="status-line">READY</p><div class="decision-row"><strong class="decision">—</strong><span class="decision-mark" aria-hidden="true"></span></div><div class="outcome" hidden></div><p class="reason">The actual returned model reason will appear here.</p></div>
+          </article>
+        </section>
+
+        <section id="live-summary" class="live-summary" aria-live="polite" hidden>
+          <p class="completion-note">Completed and confirmed.<br />Nothing remains to do.</p>
+          <p id="probe-summary" class="probe-summary"></p>
+        </section>
+
+        <div class="screen-footer"><span>LIVE OUTPUTS · NO HARDCODED DECISIONS</span><button id="view-results" class="next-screen" type="button" disabled>VIEW MEASURED EVIDENCE <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section id="results-screen" class="screen results-screen" aria-labelledby="results-title" hidden>
+        <header class="evidence-header">
+          <p class="eyebrow">EVIDENCE EXHIBIT</p>
+          <h2 id="results-title">MEASURED ON FROZEN SCHOOL BENCHMARKS</h2>
+        </header>
+
+        <div class="evidence-grid">
+          <section class="benchmark primary-benchmark" aria-labelledby="primary-title">
+            <div class="benchmark-heading">
+              <p id="primary-title" class="eyebrow">PRIMARY BENCHMARK</p>
+            </div>
+            <div class="number-comparison primary-comparison">
+              <div><span>History only</span><strong>82.8%</strong><small>24 / 29 correct</small></div>
+              <i aria-hidden="true">→</i>
+              <div class="guardian-number"><span>Attention Guardian</span><strong>100%</strong><small>29 / 29 correct</small></div>
+            </div>
+            <p class="benchmark-count">12 scenarios · 29 decisions</p>
+          </section>
+
+          <section class="benchmark stress-benchmark" aria-labelledby="stress-title">
+            <div class="benchmark-heading">
+              <p id="stress-title" class="eyebrow">HARDER STRESS TEST</p>
+            </div>
+            <div class="number-comparison stress-comparison">
+              <div><span>History only</span><strong>92.2%</strong><small>47 / 51 correct</small></div>
+              <i aria-hidden="true">→</i>
+              <div class="guardian-number"><span>Attention Guardian</span><strong>98.0%</strong><small>50 / 51 correct</small></div>
+            </div>
+            <p class="benchmark-count">6 scenarios · 72 events · 51 decisions</p>
+            <div class="alert-result"><span>UNNECESSARY ALERTS</span><p><strong>3</strong><i aria-hidden="true">→</i><strong>0</strong></p></div>
+          </section>
+        </div>
+
+        <section class="key-finding" aria-labelledby="finding-title">
+          <h3 id="finding-title">STRUCTURE CHANGED.<br />THE MODEL DID NOT.</h3>
+          <p>Same Gemini 2.5 Pro.<br />Structured task context made attention decisions more reliable.</p>
+        </section>
+
+        <div class="evidence-notes">
+          <aside class="ablation">
+            <p><strong>Ablation:</strong> Removing lifecycle labels still scored 100%.</p>
+          </aside>
+          <aside class="limitation">
+            <p><strong>Limitation:</strong> One cross-thread reminder was still missed.</p>
+            <small>Structured state alone does not completely solve cross-thread grounding.</small>
+          </aside>
+        </div>
+
+        <div class="screen-footer results-footer"><span>RECORDED RESULTS · FROZEN LABELS</span><button id="back-to-experiment" class="next-screen" type="button"><span aria-hidden="true">←</span> BACK TO LIVE COMPARISON</button></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

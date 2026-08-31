@@ -1,0 +1,23 @@
+{
+  "experiment": "school_iteration_1_structured_state",
+  "artifact_type": "recorded_summary",
+  "model": "gemini-2.5-pro",
+  "temperature": 0,
+  "vertex_project": "attention-guardian-1788066184",
+  "benchmark": {
+    "cases": 12,
+    "classified_decisions": 29,
+    "expected_attention": 16,
+    "expected_ignore": 13
+  },
+  "results": {
+    "correct": 29,
+    "total": 29,
+    "accuracy": 1.0,
+    "accuracy_display": "100.0%",
+    "attention_recall": 1.0,
+    "attention_recall_display": "100.0%",
+    "false_negatives": 0,
+    "false_positives": 0
+  }
+}

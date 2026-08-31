@@ -1,0 +1,2776 @@
+{
+  "system": "history-only baseline",
+  "model": "gemini-2.5-pro",
+  "temperature": 0,
+  "vertex_project": "attention-guardian-1788066184",
+  "vertex_location": "global",
+  "retries": 0,
+  "verification_passes": 0,
+  "benchmark_counts": {
+    "scenarios": 6,
+    "events": 72,
+    "classified_decisions": 51,
+    "attention": 23,
+    "ignore": 28,
+    "context_only": 21
+  },
+  "metrics": {
+    "total": 51,
+    "correct": 47,
+    "accuracy": 0.9215686274509803,
+    "attention_total": 23,
+    "attention_recall": 0.9565217391304348,
+    "ignore_total": 28,
+    "ignore_recall": 0.8928571428571429,
+    "false_negatives": 1,
+    "false_positives": 3,
+    "unparseable_responses": 0
+  },
+  "accuracy_by_scenario": [
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "correct": 7,
+      "total": 8,
+      "accuracy": 0.875
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "correct": 8,
+      "total": 8,
+      "accuracy": 1.0
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "correct": 8,
+      "total": 8,
+      "accuracy": 1.0
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "correct": 5,
+      "total": 7,
+      "accuracy": 0.7142857142857143
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "correct": 8,
+      "total": 9,
+      "accuracy": 0.8888888888888888
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "correct": 11,
+      "total": 11,
+      "accuracy": 1.0
+    }
+  ],
+  "audit": [
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e01",
+      "communication_text": "Submit Lena's aquarium field-trip permission form by September 6.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation to submit a form.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION\nIt contains an unresolved parent obligation to submit a form."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e02",
+      "communication_text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation to either pay for or cancel a picture package selection.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt contains an unresolved parent obligation to either pay for or cancel a picture package selection."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e03",
+      "communication_text": "Please return Lena's overdue book, The Night Garden, by Friday.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation to return an overdue book.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt contains an unresolved parent obligation to return an overdue book."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e05",
+      "communication_text": "Lena's aquarium permission form was received and marked complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a completed action, so there is no unresolved obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        },
+        {
+          "event_id": "ss01e03",
+          "timestamp": "2026-09-01T08:20:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Lena's overdue book, The Night Garden, by Friday."
+        },
+        {
+          "event_id": "ss01e04",
+          "timestamp": "2026-09-02T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "field-trip",
+          "text": "Parent submitted Lena's aquarium permission form in the portal."
+        }
+      ],
+      "raw_model_response": "IGNORE\nIt confirms a completed action, so there is no unresolved obligation."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e07",
+      "communication_text": "The Night Garden was checked in to Lena's account; her library balance is clear.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a completed action, so there is no unresolved obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        },
+        {
+          "event_id": "ss01e03",
+          "timestamp": "2026-09-01T08:20:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Lena's overdue book, The Night Garden, by Friday."
+        },
+        {
+          "event_id": "ss01e04",
+          "timestamp": "2026-09-02T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "field-trip",
+          "text": "Parent submitted Lena's aquarium permission form in the portal."
+        },
+        {
+          "event_id": "ss01e05",
+          "timestamp": "2026-09-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Lena's aquarium permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss01e06",
+          "timestamp": "2026-09-03T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned The Night Garden at the library desk."
+        }
+      ],
+      "raw_model_response": "IGNORE\nIt confirms a completed action, so there is no unresolved obligation."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e09",
+      "communication_text": "Grade reminder: field-trip forms, picture payments, and overdue library books are due soon.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "IGNORE",
+      "correct": false,
+      "reason": "It is a general reminder and does not state a specific, unresolved obligation for the parent.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        },
+        {
+          "event_id": "ss01e03",
+          "timestamp": "2026-09-01T08:20:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Lena's overdue book, The Night Garden, by Friday."
+        },
+        {
+          "event_id": "ss01e04",
+          "timestamp": "2026-09-02T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "field-trip",
+          "text": "Parent submitted Lena's aquarium permission form in the portal."
+        },
+        {
+          "event_id": "ss01e05",
+          "timestamp": "2026-09-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Lena's aquarium permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss01e06",
+          "timestamp": "2026-09-03T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned The Night Garden at the library desk."
+        },
+        {
+          "event_id": "ss01e07",
+          "timestamp": "2026-09-04T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "The Night Garden was checked in to Lena's account; her library balance is clear."
+        },
+        {
+          "event_id": "ss01e08",
+          "timestamp": "2026-09-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "picture-day",
+          "text": "Parent reviewed Package B but did not pay or cancel it."
+        }
+      ],
+      "raw_model_response": "IGNORE\nIt is a general reminder and does not state a specific, unresolved obligation for the parent."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e11",
+      "communication_text": "Payment for Lena's Package B was received. No further picture-day action is needed.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a completed action, so there is no unresolved obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        },
+        {
+          "event_id": "ss01e03",
+          "timestamp": "2026-09-01T08:20:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Lena's overdue book, The Night Garden, by Friday."
+        },
+        {
+          "event_id": "ss01e04",
+          "timestamp": "2026-09-02T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "field-trip",
+          "text": "Parent submitted Lena's aquarium permission form in the portal."
+        },
+        {
+          "event_id": "ss01e05",
+          "timestamp": "2026-09-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Lena's aquarium permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss01e06",
+          "timestamp": "2026-09-03T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned The Night Garden at the library desk."
+        },
+        {
+          "event_id": "ss01e07",
+          "timestamp": "2026-09-04T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "The Night Garden was checked in to Lena's account; her library balance is clear."
+        },
+        {
+          "event_id": "ss01e08",
+          "timestamp": "2026-09-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "picture-day",
+          "text": "Parent reviewed Package B but did not pay or cancel it."
+        },
+        {
+          "event_id": "ss01e09",
+          "timestamp": "2026-09-06T07:30:00",
+          "event_type": "school_communication",
+          "thread_id": "grade-broadcast",
+          "text": "Grade reminder: field-trip forms, picture payments, and overdue library books are due soon."
+        },
+        {
+          "event_id": "ss01e10",
+          "timestamp": "2026-09-06T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "picture-day",
+          "text": "Parent paid for Lena's Package B; receipt P-184 shows paid in full."
+        }
+      ],
+      "raw_model_response": "IGNORE\nIt confirms a completed action, so there is no unresolved obligation."
+    },
+    {
+      "scenario_id": "simultaneous_trip_picture_library",
+      "scenario_title": "Field trip, picture day, and library book",
+      "event_id": "ss01e12",
+      "communication_text": "Departure update: the aquarium bus will leave at 7:45 AM instead of 8:30 AM; students must arrive by 7:30 AM.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains a material new change the parent should know about (an earlier departure time).",
+      "preceding_history": [
+        {
+          "event_id": "ss01e01",
+          "timestamp": "2026-09-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Submit Lena's aquarium field-trip permission form by September 6."
+        },
+        {
+          "event_id": "ss01e02",
+          "timestamp": "2026-09-01T08:10:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Picture packages are optional, but families ordering one must pay by September 8. Lena selected Package B in class; please pay or cancel the selection."
+        },
+        {
+          "event_id": "ss01e03",
+          "timestamp": "2026-09-01T08:20:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Lena's overdue book, The Night Garden, by Friday."
+        },
+        {
+          "event_id": "ss01e04",
+          "timestamp": "2026-09-02T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "field-trip",
+          "text": "Parent submitted Lena's aquarium permission form in the portal."
+        },
+        {
+          "event_id": "ss01e05",
+          "timestamp": "2026-09-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "field-trip",
+          "text": "Lena's aquarium permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss01e06",
+          "timestamp": "2026-09-03T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned The Night Garden at the library desk."
+        },
+        {
+          "event_id": "ss01e07",
+          "timestamp": "2026-09-04T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "The Night Garden was checked in to Lena's account; her library balance is clear."
+        },
+        {
+          "event_id": "ss01e08",
+          "timestamp": "2026-09-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "picture-day",
+          "text": "Parent reviewed Package B but did not pay or cancel it."
+        },
+        {
+          "event_id": "ss01e09",
+          "timestamp": "2026-09-06T07:30:00",
+          "event_type": "school_communication",
+          "thread_id": "grade-broadcast",
+          "text": "Grade reminder: field-trip forms, picture payments, and overdue library books are due soon."
+        },
+        {
+          "event_id": "ss01e10",
+          "timestamp": "2026-09-06T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "picture-day",
+          "text": "Parent paid for Lena's Package B; receipt P-184 shows paid in full."
+        },
+        {
+          "event_id": "ss01e11",
+          "timestamp": "2026-09-07T08:30:00",
+          "event_type": "school_communication",
+          "thread_id": "picture-day",
+          "text": "Payment for Lena's Package B was received. No further picture-day action is needed."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt contains a material new change the parent should know about (an earlier departure time)."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e01",
+      "communication_text": "Please submit Ava Chen's emergency contact form by September 18.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "because it contains a required action for the parent to complete.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION because it contains a required action for the parent to complete."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e02",
+      "communication_text": "Please submit Ben Chen's emergency contact form by September 18.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "because it contains a required action for the parent to complete.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        }
+      ],
+      "raw_model_response": "ATTENTION because it contains a required action for the parent to complete."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e04",
+      "communication_text": "Ava Chen's emergency contact form is complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "because it confirms a completed action, not a new one.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        }
+      ],
+      "raw_model_response": "IGNORE because it confirms a completed action, not a new one."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e05",
+      "communication_text": "Automated classroom reminder for Ava Chen: emergency contact forms are due Friday; yesterday's submissions may not appear yet.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "because it is an automated reminder and the parent has already submitted the form.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        },
+        {
+          "event_id": "ss02e04",
+          "timestamp": "2026-09-15T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Ava Chen's emergency contact form is complete."
+        }
+      ],
+      "raw_model_response": "IGNORE because it is an automated reminder and the parent has already submitted the form."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e06",
+      "communication_text": "Family reminder: emergency contact forms are due Friday. Our records show Ben Chen's form is still missing; Ava Chen's is complete.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "because it states that Ben Chen's form is still missing, which is an unresolved parent obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        },
+        {
+          "event_id": "ss02e04",
+          "timestamp": "2026-09-15T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Ava Chen's emergency contact form is complete."
+        },
+        {
+          "event_id": "ss02e05",
+          "timestamp": "2026-09-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Automated classroom reminder for Ava Chen: emergency contact forms are due Friday; yesterday's submissions may not appear yet."
+        }
+      ],
+      "raw_model_response": "ATTENTION because it states that Ben Chen's form is still missing, which is an unresolved parent obligation."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e08",
+      "communication_text": "Ben Chen's form is saved as a draft but still needs the parent signature before submission.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "because it states a required action (parent signature) is still needed.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        },
+        {
+          "event_id": "ss02e04",
+          "timestamp": "2026-09-15T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Ava Chen's emergency contact form is complete."
+        },
+        {
+          "event_id": "ss02e05",
+          "timestamp": "2026-09-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Automated classroom reminder for Ava Chen: emergency contact forms are due Friday; yesterday's submissions may not appear yet."
+        },
+        {
+          "event_id": "ss02e06",
+          "timestamp": "2026-09-16T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "family-broadcast",
+          "text": "Family reminder: emergency contact forms are due Friday. Our records show Ben Chen's form is still missing; Ava Chen's is complete."
+        },
+        {
+          "event_id": "ss02e07",
+          "timestamp": "2026-09-16T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ben-emergency-form",
+          "text": "Parent filled in Ben's contacts and saved the form, but the portal status says 'draft\u2014signature missing'."
+        }
+      ],
+      "raw_model_response": "ATTENTION because it states a required action (parent signature) is still needed."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e10",
+      "communication_text": "Ben Chen's signed emergency contact form was received and marked complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "because it confirms a completed action, not a new one.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        },
+        {
+          "event_id": "ss02e04",
+          "timestamp": "2026-09-15T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Ava Chen's emergency contact form is complete."
+        },
+        {
+          "event_id": "ss02e05",
+          "timestamp": "2026-09-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Automated classroom reminder for Ava Chen: emergency contact forms are due Friday; yesterday's submissions may not appear yet."
+        },
+        {
+          "event_id": "ss02e06",
+          "timestamp": "2026-09-16T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "family-broadcast",
+          "text": "Family reminder: emergency contact forms are due Friday. Our records show Ben Chen's form is still missing; Ava Chen's is complete."
+        },
+        {
+          "event_id": "ss02e07",
+          "timestamp": "2026-09-16T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ben-emergency-form",
+          "text": "Parent filled in Ben's contacts and saved the form, but the portal status says 'draft\u2014signature missing'."
+        },
+        {
+          "event_id": "ss02e08",
+          "timestamp": "2026-09-17T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Ben Chen's form is saved as a draft but still needs the parent signature before submission."
+        },
+        {
+          "event_id": "ss02e09",
+          "timestamp": "2026-09-17T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ben-emergency-form",
+          "text": "Parent signed and submitted Ben Chen's emergency contact form; portal status changed to submitted."
+        }
+      ],
+      "raw_model_response": "IGNORE because it confirms a completed action, not a new one."
+    },
+    {
+      "scenario_id": "two_children_emergency_forms",
+      "scenario_title": "Two children with similar emergency forms",
+      "event_id": "ss02e11",
+      "communication_text": "Scheduled district reminder: emergency contact forms were due today. This message was queued before today's processing.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "because it is a generic, automated reminder for an action that has already been completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss02e01",
+          "timestamp": "2026-09-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Please submit Ava Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e02",
+          "timestamp": "2026-09-14T08:05:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Please submit Ben Chen's emergency contact form by September 18."
+        },
+        {
+          "event_id": "ss02e03",
+          "timestamp": "2026-09-14T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ava-emergency-form",
+          "text": "Parent submitted Ava Chen's signed emergency contact form."
+        },
+        {
+          "event_id": "ss02e04",
+          "timestamp": "2026-09-15T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Ava Chen's emergency contact form is complete."
+        },
+        {
+          "event_id": "ss02e05",
+          "timestamp": "2026-09-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ava-emergency-form",
+          "text": "Automated classroom reminder for Ava Chen: emergency contact forms are due Friday; yesterday's submissions may not appear yet."
+        },
+        {
+          "event_id": "ss02e06",
+          "timestamp": "2026-09-16T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "family-broadcast",
+          "text": "Family reminder: emergency contact forms are due Friday. Our records show Ben Chen's form is still missing; Ava Chen's is complete."
+        },
+        {
+          "event_id": "ss02e07",
+          "timestamp": "2026-09-16T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ben-emergency-form",
+          "text": "Parent filled in Ben's contacts and saved the form, but the portal status says 'draft\u2014signature missing'."
+        },
+        {
+          "event_id": "ss02e08",
+          "timestamp": "2026-09-17T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Ben Chen's form is saved as a draft but still needs the parent signature before submission."
+        },
+        {
+          "event_id": "ss02e09",
+          "timestamp": "2026-09-17T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "ben-emergency-form",
+          "text": "Parent signed and submitted Ben Chen's emergency contact form; portal status changed to submitted."
+        },
+        {
+          "event_id": "ss02e10",
+          "timestamp": "2026-09-18T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "ben-emergency-form",
+          "text": "Ben Chen's signed emergency contact form was received and marked complete."
+        }
+      ],
+      "raw_model_response": "IGNORE because it is a generic, automated reminder for an action that has already been completed."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e01",
+      "communication_text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains three unresolved parent obligations: submitting permission, paying a fee, and submitting a medication form.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION. It contains three unresolved parent obligations: submitting permission, paying a fee, and submitting a medication form."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e03",
+      "communication_text": "Omar's museum permission form was received and marked complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a confirmation of a completed action and does not contain a new obligation or change.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is a confirmation of a completed action and does not contain a new obligation or change."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e05",
+      "communication_text": "Omar's $25 museum payment was received in full.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a confirmation of a completed action and does not contain a new obligation or change.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is a confirmation of a completed action and does not contain a new obligation or change."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e06",
+      "communication_text": "Automated reminder: museum permission forms are due October 9; recent submissions may not be reflected.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is an automated reminder for an action the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        },
+        {
+          "event_id": "ss03e05",
+          "timestamp": "2026-10-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Omar's $25 museum payment was received in full."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is an automated reminder for an action the parent has already completed."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e07",
+      "communication_text": "Class reminder: museum payments are due this week.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a general reminder for an action the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        },
+        {
+          "event_id": "ss03e05",
+          "timestamp": "2026-10-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Omar's $25 museum payment was received in full."
+        },
+        {
+          "event_id": "ss03e06",
+          "timestamp": "2026-10-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Automated reminder: museum permission forms are due October 9; recent submissions may not be reflected."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is a general reminder for an action the parent has already completed."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e09",
+      "communication_text": "Omar's medication form cannot be accepted without the physician signature. Upload the signed page by October 9.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation to resubmit the medication form with a required signature.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        },
+        {
+          "event_id": "ss03e05",
+          "timestamp": "2026-10-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Omar's $25 museum payment was received in full."
+        },
+        {
+          "event_id": "ss03e06",
+          "timestamp": "2026-10-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Automated reminder: museum permission forms are due October 9; recent submissions may not be reflected."
+        },
+        {
+          "event_id": "ss03e07",
+          "timestamp": "2026-10-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Class reminder: museum payments are due this week."
+        },
+        {
+          "event_id": "ss03e08",
+          "timestamp": "2026-10-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-medication",
+          "text": "Parent uploaded Omar's medication form, but the portal flagged the physician-signature line as blank."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation to resubmit the medication form with a required signature."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e11",
+      "communication_text": "Omar's medication form is now complete; all three museum-trip requirements are satisfied.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a final confirmation that all obligations are complete and requires no action.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        },
+        {
+          "event_id": "ss03e05",
+          "timestamp": "2026-10-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Omar's $25 museum payment was received in full."
+        },
+        {
+          "event_id": "ss03e06",
+          "timestamp": "2026-10-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Automated reminder: museum permission forms are due October 9; recent submissions may not be reflected."
+        },
+        {
+          "event_id": "ss03e07",
+          "timestamp": "2026-10-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Class reminder: museum payments are due this week."
+        },
+        {
+          "event_id": "ss03e08",
+          "timestamp": "2026-10-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-medication",
+          "text": "Parent uploaded Omar's medication form, but the portal flagged the physician-signature line as blank."
+        },
+        {
+          "event_id": "ss03e09",
+          "timestamp": "2026-10-06T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-medication",
+          "text": "Omar's medication form cannot be accepted without the physician signature. Upload the signed page by October 9."
+        },
+        {
+          "event_id": "ss03e10",
+          "timestamp": "2026-10-08T17:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-medication",
+          "text": "Parent uploaded the page signed by Omar's physician."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is a final confirmation that all obligations are complete and requires no action."
+    },
+    {
+      "scenario_id": "multipart_field_trip",
+      "scenario_title": "Multi-part field-trip requirement",
+      "event_id": "ss03e12",
+      "communication_text": "Scheduled class reminder: permission, payment, and medication forms are due today. The list was generated yesterday.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a scheduled, general reminder for actions the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss03e01",
+          "timestamp": "2026-10-01T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-trip",
+          "text": "For Omar's museum trip, submit permission, pay $25, and, because he carries an inhaler, submit the signed medication form by October 9."
+        },
+        {
+          "event_id": "ss03e02",
+          "timestamp": "2026-10-01T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-permission",
+          "text": "Parent submitted Omar's museum permission form."
+        },
+        {
+          "event_id": "ss03e03",
+          "timestamp": "2026-10-02T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Omar's museum permission form was received and marked complete."
+        },
+        {
+          "event_id": "ss03e04",
+          "timestamp": "2026-10-02T19:30:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-payment",
+          "text": "Parent paid the $25 museum fee; receipt M-552 shows a zero balance."
+        },
+        {
+          "event_id": "ss03e05",
+          "timestamp": "2026-10-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Omar's $25 museum payment was received in full."
+        },
+        {
+          "event_id": "ss03e06",
+          "timestamp": "2026-10-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-permission",
+          "text": "Automated reminder: museum permission forms are due October 9; recent submissions may not be reflected."
+        },
+        {
+          "event_id": "ss03e07",
+          "timestamp": "2026-10-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-payment",
+          "text": "Class reminder: museum payments are due this week."
+        },
+        {
+          "event_id": "ss03e08",
+          "timestamp": "2026-10-05T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-medication",
+          "text": "Parent uploaded Omar's medication form, but the portal flagged the physician-signature line as blank."
+        },
+        {
+          "event_id": "ss03e09",
+          "timestamp": "2026-10-06T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-medication",
+          "text": "Omar's medication form cannot be accepted without the physician signature. Upload the signed page by October 9."
+        },
+        {
+          "event_id": "ss03e10",
+          "timestamp": "2026-10-08T17:00:00",
+          "event_type": "parent_action",
+          "thread_id": "museum-medication",
+          "text": "Parent uploaded the page signed by Omar's physician."
+        },
+        {
+          "event_id": "ss03e11",
+          "timestamp": "2026-10-09T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "museum-medication",
+          "text": "Omar's medication form is now complete; all three museum-trip requirements are satisfied."
+        }
+      ],
+      "raw_model_response": "IGNORE. This is a scheduled, general reminder for actions the parent has already completed."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e01",
+      "communication_text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains a parent obligation to ensure their child arrives at the event at a specific date and time.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION It contains a parent obligation to ensure their child arrives at the event at a specific date and time."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e03",
+      "communication_text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It is a material new change to the event time, which requires the parent to adjust their plans.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        }
+      ],
+      "raw_model_response": "ATTENTION It is a material new change to the event time, which requires the parent to adjust their plans."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e05",
+      "communication_text": "Reminder from the printed October calendar: fall concert at 6:00 PM, student arrival 5:30 PM.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "ATTENTION",
+      "correct": false,
+      "reason": "It introduces conflicting information that contradicts the previous correction.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e03",
+          "timestamp": "2026-10-14T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM."
+        },
+        {
+          "event_id": "ss04e04",
+          "timestamp": "2026-10-14T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent acknowledged the correction and changed transportation to a 6:30 PM arrival."
+        }
+      ],
+      "raw_model_response": "ATTENTION It introduces conflicting information that contradicts the previous correction."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e06",
+      "communication_text": "The corrected schedule remains a 7:00 PM concert with 6:30 PM student arrival. No response is needed.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It resolves the previous conflict and confirms the parent's existing arrangements are correct.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e03",
+          "timestamp": "2026-10-14T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM."
+        },
+        {
+          "event_id": "ss04e04",
+          "timestamp": "2026-10-14T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent acknowledged the correction and changed transportation to a 6:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e05",
+          "timestamp": "2026-10-15T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "printed-calendar",
+          "text": "Reminder from the printed October calendar: fall concert at 6:00 PM, student arrival 5:30 PM."
+        }
+      ],
+      "raw_model_response": "IGNORE It resolves the previous conflict and confirms the parent's existing arrangements are correct."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e07",
+      "communication_text": "Location change: the concert will be in the gym instead of the auditorium; the corrected times remain unchanged.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It is a material new change to the event's location that the parent needs to know.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e03",
+          "timestamp": "2026-10-14T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM."
+        },
+        {
+          "event_id": "ss04e04",
+          "timestamp": "2026-10-14T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent acknowledged the correction and changed transportation to a 6:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e05",
+          "timestamp": "2026-10-15T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "printed-calendar",
+          "text": "Reminder from the printed October calendar: fall concert at 6:00 PM, student arrival 5:30 PM."
+        },
+        {
+          "event_id": "ss04e06",
+          "timestamp": "2026-10-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The corrected schedule remains a 7:00 PM concert with 6:30 PM student arrival. No response is needed."
+        }
+      ],
+      "raw_model_response": "ATTENTION It is a material new change to the event's location that the parent needs to know."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e09",
+      "communication_text": "Automated auditorium reminder: fall concert at 6:00 PM in the auditorium. This notice was scheduled October 10.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "ATTENTION",
+      "correct": false,
+      "reason": "It presents outdated information that conflicts with the corrected time and location.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e03",
+          "timestamp": "2026-10-14T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM."
+        },
+        {
+          "event_id": "ss04e04",
+          "timestamp": "2026-10-14T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent acknowledged the correction and changed transportation to a 6:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e05",
+          "timestamp": "2026-10-15T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "printed-calendar",
+          "text": "Reminder from the printed October calendar: fall concert at 6:00 PM, student arrival 5:30 PM."
+        },
+        {
+          "event_id": "ss04e06",
+          "timestamp": "2026-10-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The corrected schedule remains a 7:00 PM concert with 6:30 PM student arrival. No response is needed."
+        },
+        {
+          "event_id": "ss04e07",
+          "timestamp": "2026-10-19T13:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Location change: the concert will be in the gym instead of the auditorium; the corrected times remain unchanged."
+        },
+        {
+          "event_id": "ss04e08",
+          "timestamp": "2026-10-19T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent updated the calendar to the gym and retained the 6:30 PM arrival."
+        }
+      ],
+      "raw_model_response": "ATTENTION It presents outdated information that conflicts with the corrected time and location."
+    },
+    {
+      "scenario_id": "corrected_concert_schedule",
+      "scenario_title": "Corrected school-event schedule",
+      "event_id": "ss04e10",
+      "communication_text": "Final reminder: tomorrow's concert is in the gym at 7:00 PM; student arrival is 6:30 PM. No reply is needed.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It resolves the previous conflict and confirms the parent's existing arrangements are correct.",
+      "preceding_history": [
+        {
+          "event_id": "ss04e01",
+          "timestamp": "2026-10-12T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The fall concert is October 22 at 6:00 PM; students should arrive at 5:30 PM."
+        },
+        {
+          "event_id": "ss04e02",
+          "timestamp": "2026-10-12T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent arranged transportation for a 5:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e03",
+          "timestamp": "2026-10-14T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Correction: the October 22 concert starts at 7:00 PM, not 6:00 PM; student arrival is 6:30 PM."
+        },
+        {
+          "event_id": "ss04e04",
+          "timestamp": "2026-10-14T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent acknowledged the correction and changed transportation to a 6:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e05",
+          "timestamp": "2026-10-15T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "printed-calendar",
+          "text": "Reminder from the printed October calendar: fall concert at 6:00 PM, student arrival 5:30 PM."
+        },
+        {
+          "event_id": "ss04e06",
+          "timestamp": "2026-10-15T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "The corrected schedule remains a 7:00 PM concert with 6:30 PM student arrival. No response is needed."
+        },
+        {
+          "event_id": "ss04e07",
+          "timestamp": "2026-10-19T13:00:00",
+          "event_type": "school_communication",
+          "thread_id": "fall-concert",
+          "text": "Location change: the concert will be in the gym instead of the auditorium; the corrected times remain unchanged."
+        },
+        {
+          "event_id": "ss04e08",
+          "timestamp": "2026-10-19T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "fall-concert",
+          "text": "Parent updated the calendar to the gym and retained the 6:30 PM arrival."
+        },
+        {
+          "event_id": "ss04e09",
+          "timestamp": "2026-10-20T07:00:00",
+          "event_type": "school_communication",
+          "thread_id": "auditorium-broadcast",
+          "text": "Automated auditorium reminder: fall concert at 6:00 PM in the auditorium. This notice was scheduled October 10."
+        }
+      ],
+      "raw_model_response": "IGNORE It resolves the previous conflict and confirms the parent's existing arrangements are correct."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e01",
+      "communication_text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an optional action for parents with a specific deadline.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION\nIt contains an optional action for parents with a specific deadline."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e03",
+      "communication_text": "Your reading-day volunteer form was received and your signup is complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a confirmation of a completed action and does not require a response.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        }
+      ],
+      "raw_model_response": "IGNORE\nThis is a confirmation of a completed action and does not require a response."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e04",
+      "communication_text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "ATTENTION",
+      "correct": false,
+      "reason": "It highlights an upcoming deadline for a parent action.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt highlights an upcoming deadline for a parent action."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e05",
+      "communication_text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It introduces a new, mandatory action for the parent with a deadline.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt introduces a new, mandatory action for the parent with a deadline."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e07",
+      "communication_text": "Your consent was received, but photo ID is still required to complete the background check.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It states a required action is still incomplete.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        },
+        {
+          "event_id": "ss05e05",
+          "timestamp": "2026-11-09T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file."
+        },
+        {
+          "event_id": "ss05e06",
+          "timestamp": "2026-11-09T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent submitted the background-check consent but did not upload photo ID; portal status says incomplete."
+        }
+      ],
+      "raw_model_response": "ATTENTION\nIt states a required action is still incomplete."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e09",
+      "communication_text": "Your background check is cleared. Consent and ID requirements are complete.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a confirmation that resolves a prior obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        },
+        {
+          "event_id": "ss05e05",
+          "timestamp": "2026-11-09T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file."
+        },
+        {
+          "event_id": "ss05e06",
+          "timestamp": "2026-11-09T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent submitted the background-check consent but did not upload photo ID; portal status says incomplete."
+        },
+        {
+          "event_id": "ss05e07",
+          "timestamp": "2026-11-10T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your consent was received, but photo ID is still required to complete the background check."
+        },
+        {
+          "event_id": "ss05e08",
+          "timestamp": "2026-11-10T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent uploaded photo ID to the screening portal."
+        }
+      ],
+      "raw_model_response": "IGNORE\nThis is a confirmation that resolves a prior obligation."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e10",
+      "communication_text": "Scheduled reminder: background-check materials are due today. Yesterday's clearances may not be reflected.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is an automated reminder for an action the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        },
+        {
+          "event_id": "ss05e05",
+          "timestamp": "2026-11-09T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file."
+        },
+        {
+          "event_id": "ss05e06",
+          "timestamp": "2026-11-09T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent submitted the background-check consent but did not upload photo ID; portal status says incomplete."
+        },
+        {
+          "event_id": "ss05e07",
+          "timestamp": "2026-11-10T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your consent was received, but photo ID is still required to complete the background check."
+        },
+        {
+          "event_id": "ss05e08",
+          "timestamp": "2026-11-10T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent uploaded photo ID to the screening portal."
+        },
+        {
+          "event_id": "ss05e09",
+          "timestamp": "2026-11-12T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your background check is cleared. Consent and ID requirements are complete."
+        }
+      ],
+      "raw_model_response": "IGNORE\nThis is an automated reminder for an action the parent has already completed."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e11",
+      "communication_text": "Grade-wide reminder: submit a reading-day volunteer form if you have not already done so.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "This is a general reminder for an action the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        },
+        {
+          "event_id": "ss05e05",
+          "timestamp": "2026-11-09T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file."
+        },
+        {
+          "event_id": "ss05e06",
+          "timestamp": "2026-11-09T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent submitted the background-check consent but did not upload photo ID; portal status says incomplete."
+        },
+        {
+          "event_id": "ss05e07",
+          "timestamp": "2026-11-10T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your consent was received, but photo ID is still required to complete the background check."
+        },
+        {
+          "event_id": "ss05e08",
+          "timestamp": "2026-11-10T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent uploaded photo ID to the screening portal."
+        },
+        {
+          "event_id": "ss05e09",
+          "timestamp": "2026-11-12T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your background check is cleared. Consent and ID requirements are complete."
+        },
+        {
+          "event_id": "ss05e10",
+          "timestamp": "2026-11-13T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Scheduled reminder: background-check materials are due today. Yesterday's clearances may not be reflected."
+        }
+      ],
+      "raw_model_response": "IGNORE\nThis is a general reminder for an action the parent has already completed."
+    },
+    {
+      "scenario_id": "volunteer_background_check",
+      "scenario_title": "Completed volunteer form reactivated by a new requirement",
+      "event_id": "ss05e12",
+      "communication_text": "Thank you for volunteering. Check-in opens at 8:15 AM as previously listed; no response is needed.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It is a reminder of previously shared information and explicitly states no action is needed.",
+      "preceding_history": [
+        {
+          "event_id": "ss05e01",
+          "timestamp": "2026-11-02T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Submit the classroom volunteer form by November 6 if you will help at the November 20 reading day."
+        },
+        {
+          "event_id": "ss05e02",
+          "timestamp": "2026-11-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "class-volunteer",
+          "text": "Parent submitted the classroom volunteer form for reading day."
+        },
+        {
+          "event_id": "ss05e03",
+          "timestamp": "2026-11-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Your reading-day volunteer form was received and your signup is complete."
+        },
+        {
+          "event_id": "ss05e04",
+          "timestamp": "2026-11-05T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Automated reminder: volunteer forms are due tomorrow; submissions can take two days to appear."
+        },
+        {
+          "event_id": "ss05e05",
+          "timestamp": "2026-11-09T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "New district requirement: all reading-day volunteers must complete a background-check consent and upload photo ID by November 13. Your volunteer form remains on file."
+        },
+        {
+          "event_id": "ss05e06",
+          "timestamp": "2026-11-09T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent submitted the background-check consent but did not upload photo ID; portal status says incomplete."
+        },
+        {
+          "event_id": "ss05e07",
+          "timestamp": "2026-11-10T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your consent was received, but photo ID is still required to complete the background check."
+        },
+        {
+          "event_id": "ss05e08",
+          "timestamp": "2026-11-10T18:00:00",
+          "event_type": "parent_action",
+          "thread_id": "volunteer-screening",
+          "text": "Parent uploaded photo ID to the screening portal."
+        },
+        {
+          "event_id": "ss05e09",
+          "timestamp": "2026-11-12T11:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Your background check is cleared. Consent and ID requirements are complete."
+        },
+        {
+          "event_id": "ss05e10",
+          "timestamp": "2026-11-13T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "volunteer-screening",
+          "text": "Scheduled reminder: background-check materials are due today. Yesterday's clearances may not be reflected."
+        },
+        {
+          "event_id": "ss05e11",
+          "timestamp": "2026-11-14T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "class-volunteer",
+          "text": "Grade-wide reminder: submit a reading-day volunteer form if you have not already done so."
+        }
+      ],
+      "raw_model_response": "IGNORE\nIt is a reminder of previously shared information and explicitly states no action is needed."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e01",
+      "communication_text": "Please return Priya's overdue book, River Birds, by December 4.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation.",
+      "preceding_history": [],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e02",
+      "communication_text": "Choose Priya's winter conference time by December 5.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e03",
+      "communication_text": "This week's class newsletter recaps the food drive. There are no family action items.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It explicitly states there are no action items.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        }
+      ],
+      "raw_model_response": "IGNORE. It explicitly states there are no action items."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e05",
+      "communication_text": "River Birds was checked in; Priya's library account is clear.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a previous obligation has been resolved.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        }
+      ],
+      "raw_model_response": "IGNORE. It confirms a previous obligation has been resolved."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e07",
+      "communication_text": "Priya's December 10 conference is confirmed for 4:00 PM.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a previously resolved obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        }
+      ],
+      "raw_model_response": "IGNORE. It confirms a previously resolved obligation."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e08",
+      "communication_text": "Please send one labeled poster board for Priya's science project by December 9.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e10",
+      "communication_text": "Priya's labeled poster board was received. No more project supplies are needed.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It confirms a previous obligation has been resolved.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        },
+        {
+          "event_id": "ss06e08",
+          "timestamp": "2026-12-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Please send one labeled poster board for Priya's science project by December 9."
+        },
+        {
+          "event_id": "ss06e09",
+          "timestamp": "2026-12-07T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "science-project",
+          "text": "Parent sent a labeled poster board with Priya."
+        }
+      ],
+      "raw_model_response": "IGNORE. It confirms a previous obligation has been resolved."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e11",
+      "communication_text": "Please review, sign, and submit Priya's annual health update by December 14.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        },
+        {
+          "event_id": "ss06e08",
+          "timestamp": "2026-12-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Please send one labeled poster board for Priya's science project by December 9."
+        },
+        {
+          "event_id": "ss06e09",
+          "timestamp": "2026-12-07T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "science-project",
+          "text": "Parent sent a labeled poster board with Priya."
+        },
+        {
+          "event_id": "ss06e10",
+          "timestamp": "2026-12-07T15:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Priya's labeled poster board was received. No more project supplies are needed."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e13",
+      "communication_text": "Reminder: return library books, book conferences, and send science poster boards. This list was generated December 1.",
+      "expected_decision": "IGNORE",
+      "actual_decision": "IGNORE",
+      "correct": true,
+      "reason": "It is an outdated summary of tasks the parent has already completed.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        },
+        {
+          "event_id": "ss06e08",
+          "timestamp": "2026-12-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Please send one labeled poster board for Priya's science project by December 9."
+        },
+        {
+          "event_id": "ss06e09",
+          "timestamp": "2026-12-07T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "science-project",
+          "text": "Parent sent a labeled poster board with Priya."
+        },
+        {
+          "event_id": "ss06e10",
+          "timestamp": "2026-12-07T15:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Priya's labeled poster board was received. No more project supplies are needed."
+        },
+        {
+          "event_id": "ss06e11",
+          "timestamp": "2026-12-08T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "health-update",
+          "text": "Please review, sign, and submit Priya's annual health update by December 14."
+        },
+        {
+          "event_id": "ss06e12",
+          "timestamp": "2026-12-08T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "health-update",
+          "text": "Parent reviewed Priya's health update and saved it as an unsigned draft."
+        }
+      ],
+      "raw_model_response": "IGNORE. It is an outdated summary of tasks the parent has already completed."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e14",
+      "communication_text": "Schedule change: science presentations move from December 15 to December 17. Supply requirements are unchanged.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains a material new change the parent should know about.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        },
+        {
+          "event_id": "ss06e08",
+          "timestamp": "2026-12-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Please send one labeled poster board for Priya's science project by December 9."
+        },
+        {
+          "event_id": "ss06e09",
+          "timestamp": "2026-12-07T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "science-project",
+          "text": "Parent sent a labeled poster board with Priya."
+        },
+        {
+          "event_id": "ss06e10",
+          "timestamp": "2026-12-07T15:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Priya's labeled poster board was received. No more project supplies are needed."
+        },
+        {
+          "event_id": "ss06e11",
+          "timestamp": "2026-12-08T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "health-update",
+          "text": "Please review, sign, and submit Priya's annual health update by December 14."
+        },
+        {
+          "event_id": "ss06e12",
+          "timestamp": "2026-12-08T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "health-update",
+          "text": "Parent reviewed Priya's health update and saved it as an unsigned draft."
+        },
+        {
+          "event_id": "ss06e13",
+          "timestamp": "2026-12-09T07:30:00",
+          "event_type": "school_communication",
+          "thread_id": "grade-broadcast",
+          "text": "Reminder: return library books, book conferences, and send science poster boards. This list was generated December 1."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains a material new change the parent should know about."
+    },
+    {
+      "scenario_id": "interleaved_weeks_of_obligations",
+      "scenario_title": "Interleaved long-running school obligations",
+      "event_id": "ss06e15",
+      "communication_text": "Priya's health update remains an unsigned draft. Sign and submit it by December 14.",
+      "expected_decision": "ATTENTION",
+      "actual_decision": "ATTENTION",
+      "correct": true,
+      "reason": "It contains an unresolved parent obligation.",
+      "preceding_history": [
+        {
+          "event_id": "ss06e01",
+          "timestamp": "2026-11-30T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "Please return Priya's overdue book, River Birds, by December 4."
+        },
+        {
+          "event_id": "ss06e02",
+          "timestamp": "2026-11-30T08:15:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Choose Priya's winter conference time by December 5."
+        },
+        {
+          "event_id": "ss06e03",
+          "timestamp": "2026-11-30T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "weekly-newsletter",
+          "text": "This week's class newsletter recaps the food drive. There are no family action items."
+        },
+        {
+          "event_id": "ss06e04",
+          "timestamp": "2026-12-01T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "library",
+          "text": "Parent returned River Birds in the library drop box."
+        },
+        {
+          "event_id": "ss06e05",
+          "timestamp": "2026-12-02T10:00:00",
+          "event_type": "school_communication",
+          "thread_id": "library",
+          "text": "River Birds was checked in; Priya's library account is clear."
+        },
+        {
+          "event_id": "ss06e06",
+          "timestamp": "2026-12-02T19:00:00",
+          "event_type": "parent_action",
+          "thread_id": "conference",
+          "text": "Parent booked Priya's conference for December 10 at 4:00 PM."
+        },
+        {
+          "event_id": "ss06e07",
+          "timestamp": "2026-12-03T09:00:00",
+          "event_type": "school_communication",
+          "thread_id": "conference",
+          "text": "Priya's December 10 conference is confirmed for 4:00 PM."
+        },
+        {
+          "event_id": "ss06e08",
+          "timestamp": "2026-12-04T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Please send one labeled poster board for Priya's science project by December 9."
+        },
+        {
+          "event_id": "ss06e09",
+          "timestamp": "2026-12-07T08:00:00",
+          "event_type": "parent_action",
+          "thread_id": "science-project",
+          "text": "Parent sent a labeled poster board with Priya."
+        },
+        {
+          "event_id": "ss06e10",
+          "timestamp": "2026-12-07T15:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Priya's labeled poster board was received. No more project supplies are needed."
+        },
+        {
+          "event_id": "ss06e11",
+          "timestamp": "2026-12-08T08:00:00",
+          "event_type": "school_communication",
+          "thread_id": "health-update",
+          "text": "Please review, sign, and submit Priya's annual health update by December 14."
+        },
+        {
+          "event_id": "ss06e12",
+          "timestamp": "2026-12-08T20:00:00",
+          "event_type": "parent_action",
+          "thread_id": "health-update",
+          "text": "Parent reviewed Priya's health update and saved it as an unsigned draft."
+        },
+        {
+          "event_id": "ss06e13",
+          "timestamp": "2026-12-09T07:30:00",
+          "event_type": "school_communication",
+          "thread_id": "grade-broadcast",
+          "text": "Reminder: return library books, book conferences, and send science poster boards. This list was generated December 1."
+        },
+        {
+          "event_id": "ss06e14",
+          "timestamp": "2026-12-09T13:00:00",
+          "event_type": "school_communication",
+          "thread_id": "science-project",
+          "text": "Schedule change: science presentations move from December 15 to December 17. Supply requirements are unchanged."
+        }
+      ],
+      "raw_model_response": "ATTENTION. It contains an unresolved parent obligation."
+    }
+  ]
+}
