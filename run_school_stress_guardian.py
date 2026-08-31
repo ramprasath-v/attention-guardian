@@ -19,7 +19,6 @@ from school_stress_benchmark import CASES, Decision, Event, EventKind
 
 MODEL = "gemini-2.5-pro"
 TEMPERATURE = 0
-EXPECTED_PROJECT = "attention-guardian-1788066184"
 OUTPUT_PATH = Path("results/school_stress_guardian_results.json")
 
 
@@ -321,18 +320,26 @@ def result_document(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--project", default=os.getenv("GOOGLE_CLOUD_PROJECT") or gcloud_project()
+        "--project",
+        default=os.getenv("GOOGLE_CLOUD_PROJECT"),
+        help="Vertex project (defaults to explicitly set GOOGLE_CLOUD_PROJECT)",
     )
     parser.add_argument(
         "--location", default=os.getenv("GOOGLE_CLOUD_LOCATION", "global")
     )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_PATH,
+        help=f"result JSON path (default: {OUTPUT_PATH}; existing files are never overwritten)",
+    )
     args = parser.parse_args()
-    if args.project != EXPECTED_PROJECT:
-        raise RuntimeError(
-            f"Wrong Vertex project: {args.project!r}; expected {EXPECTED_PROJECT!r}"
+    if not args.project:
+        parser.error(
+            "no Vertex AI project configured; pass --project or set GOOGLE_CLOUD_PROJECT"
         )
-    if OUTPUT_PATH.exists():
-        raise FileExistsError(f"Refusing to overwrite one-shot result: {OUTPUT_PATH}")
+    if args.output.exists():
+        raise FileExistsError(f"Refusing to overwrite one-shot result: {args.output}")
 
     print(f"Model: {MODEL}")
     print(f"Vertex project: {args.project}")
@@ -357,9 +364,9 @@ def main() -> None:
         client.close()
 
     document = result_document(args.project, args.location, decisions)
-    OUTPUT_PATH.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(document["metrics"], indent=2))
-    print(f"Saved: {OUTPUT_PATH}")
+    print(f"Saved: {args.output}")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,15 @@ __pycache__/
 *.pyc
 .env
 .env.*
+*.pem
+*service-account*.json
+*service_account*.json
+google-application-credentials*.json
+application_default_credentials.json
 .DS_Store
 *.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .idea/
 .vscode/

@@ -16,7 +16,9 @@ The submitted prototype routes attention only. It does not send messages, submit
 
 ## What Existed Before the Hackathon
 
-This repository does not contain a dated provenance record that supports a claim about a pre-hackathon codebase, model, or dataset. The submission therefore makes no unsupported claim about pre-existing implementation work; it documents the school-focused implementation and experiments present in this repository.
+The submission builds on reusable technologies that were not created for this hackathon: Python, Google Vertex AI and Gemini 2.5 Pro, the Google Gen AI SDK, Pydantic, and Python's standard-library HTTP server. FastAPI is not used by this repository.
+
+The repository supports treating the Attention Guardian workflow, synthetic school benchmarks, history-only and structured-context evaluation runners, tests, demo, saved result artifacts, agent trajectories, and submission documentation as artifacts of this submission. It does not contain reliable creation-date or historical-provenance records, so no more specific claim is made about exactly when each artifact was created.
 
 ## Agent Design
 
@@ -98,7 +100,7 @@ The evidence does not show that structured state is always required. It shows th
 ### Clean environment
 
 - Python 3.11 is the validated local runtime (`Python 3.11.15` during this submission pass). The source uses Python 3.10+ syntax, so Python 3.10 is the minimum supported language level inferred from the code.
-- Install the Google Cloud CLI separately and use a Google account authorized for Vertex AI in the guarded project.
+- Install the Google Cloud CLI separately and use a Google account authorized for Vertex AI in the project you choose for reproduction.
 - The Vertex AI API must already be enabled for the project, and the account must have permission to invoke Gemini models.
 - Never commit Google credentials, access tokens, service-account keys, or other secrets.
 
@@ -110,19 +112,24 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Authenticate Application Default Credentials and select the guarded project:
+All submitted evaluation data is synthetic and included in [`attention_guardian_benchmark/`](attention_guardian_benchmark/) and [`school_stress_benchmark/`](school_stress_benchmark/). No external dataset is required to reproduce either benchmark.
+
+Choose a Google Cloud project to which you have Vertex AI access, configure it explicitly, and authenticate Application Default Credentials:
 
 ```bash
+export GOOGLE_CLOUD_PROJECT="your-google-cloud-project-id"
+export GOOGLE_CLOUD_LOCATION="global"
 gcloud auth application-default login
-gcloud config set project attention-guardian-1788066184
-gcloud auth application-default set-quota-project attention-guardian-1788066184
+gcloud auth application-default set-quota-project "$GOOGLE_CLOUD_PROJECT"
 ```
 
-The runners refuse any project other than `attention-guardian-1788066184`. Passing project and location explicitly avoids dependence on shell environment variables:
+The runners require an explicit project through `GOOGLE_CLOUD_PROJECT` or `--project`; they do not silently use the active `gcloud` project. The checked-in recorded results were produced with project `attention-guardian-1788066184`, but judges do not need access to that project.
+
+Run the primary history-only baseline and structured-context Guardian/final solution:
 
 ```bash
-python run_gemini_baseline.py --project attention-guardian-1788066184 --location global
-python run_iteration_1.py --project attention-guardian-1788066184 --location global
+python run_gemini_baseline.py --project "$GOOGLE_CLOUD_PROJECT" --location "$GOOGLE_CLOUD_LOCATION"
+python run_iteration_1.py --project "$GOOGLE_CLOUD_PROJECT" --location "$GOOGLE_CLOUD_LOCATION"
 ```
 
 The first command runs the primary history-only baseline. The second runs the primary structured-context Guardian/final solution. Expected recorded summaries are 24/29 (82.8%, FN=1, FP=4) for the baseline and 29/29 (100.0%, FN=0, FP=0) for Guardian. Sources: [`school_baseline_results.json`](results/school_baseline_results.json) and [`school_iteration_1_results.json`](results/school_iteration_1_results.json). A fresh live run can vary and must not be retried merely to reproduce the recorded outcome.
@@ -137,14 +144,14 @@ python -m unittest discover -s tests -v
 
 Expected current summary: 22 tests pass. The primary evaluator tests validate 12 cases and 29 decisions; the stress tests validate 6 scenarios, 72 events, and 51 decisions.
 
-The stress runners are one-shot scripts:
+Run the stress comparison once per system and send fresh output to disposable paths:
 
 ```bash
-python run_school_stress_baseline.py --project attention-guardian-1788066184 --location global
-python run_school_stress_guardian.py --project attention-guardian-1788066184 --location global
+python run_school_stress_baseline.py --project "$GOOGLE_CLOUD_PROJECT" --location "$GOOGLE_CLOUD_LOCATION" --output /tmp/attention_guardian_stress_baseline.json
+python run_school_stress_guardian.py --project "$GOOGLE_CLOUD_PROJECT" --location "$GOOGLE_CLOUD_LOCATION" --output /tmp/attention_guardian_stress_guardian.json
 ```
 
-They intentionally refuse to overwrite the checked-in files [`school_stress_baseline_results.json`](results/school_stress_baseline_results.json) and [`school_stress_guardian_results.json`](results/school_stress_guardian_results.json). To execute them, use a separate disposable clean copy in which those two output paths do not already exist. Run each system once; do not retry unexpected decisions. The recorded expected summaries are 47/51 (92.16%, FN=1, FP=3) and 50/51 (98.04%, FN=1, FP=0), respectively.
+The runners refuse to overwrite any existing output file. Their defaults remain the checked-in evidence paths, so use new temporary paths as shown above to preserve [`school_stress_baseline_results.json`](results/school_stress_baseline_results.json) and [`school_stress_guardian_results.json`](results/school_stress_guardian_results.json). Run each system once; do not retry unexpected decisions. The recorded expected summaries are 47/51 (92.16%, FN=1, FP=3) and 50/51 (98.04%, FN=1, FP=0), respectively.
 
 Run the live comparison demo:
 

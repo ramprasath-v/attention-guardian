@@ -41,5 +41,5 @@ python -m unittest tests.test_school_stress_benchmark
 To run the repository's complete suite:
 
 ```bash
-python -m unittest discover
+python -m unittest discover -s tests -v
 ```

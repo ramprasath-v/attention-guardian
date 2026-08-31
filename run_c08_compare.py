@@ -17,7 +17,6 @@ from run_iteration_1 import ParentUpdate, SchoolDecision, StructuredState, commo
 
 
 MODEL = "gemini-2.5-pro"
-EXPECTED_PROJECT = "attention-guardian-1788066184"
 CASE_ID = "required_item_duplicate"
 FINAL_EVENT_ID = "c08e03"
 
@@ -134,7 +133,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--project",
-        default=os.getenv("GOOGLE_CLOUD_PROJECT") or gcloud_project(),
+        default=os.getenv("GOOGLE_CLOUD_PROJECT"),
+        help="Vertex project (defaults to explicitly set GOOGLE_CLOUD_PROJECT)",
     )
     parser.add_argument(
         "--location",
@@ -143,13 +143,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.project:
         parser.error(
-            "no Vertex AI project found; configure gcloud or set GOOGLE_CLOUD_PROJECT"
-        )
-    if args.project != EXPECTED_PROJECT:
-        raise RuntimeError(
-            f"Wrong Vertex project: {args.project}\n"
-            f"Expected: {EXPECTED_PROJECT}\n"
-            "Refusing to run Attention Guardian against another Google Cloud project."
+            "no Vertex AI project configured; pass --project or set GOOGLE_CLOUD_PROJECT"
         )
 
     case = next(case for case in CASES if case.id == CASE_ID)
